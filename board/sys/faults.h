@@ -41,6 +41,9 @@ void fault_occurred_at(uint32_t fault, uint32_t value, const char *site) {
 void fault_recovered(uint32_t fault) {
   if ((PERMANENT_FAULTS & fault) == 0U) {
     faults &= ~fault;
+    if (faults == 0U) {
+      fault_status = FAULT_STATUS_NONE;
+    }
   } else {
     print("Cannot recover from a permanent fault!\n");
   }

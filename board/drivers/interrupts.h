@@ -115,6 +115,11 @@ void interrupt_timer_handler(void) {
       // Reset interrupt counters
       interrupts[i].call_rate = interrupts[i].call_counter;
       interrupts[i].call_counter = 0U;
+
+      // Clear a previously latched rate fault once the rate is back under the limit
+      if (check_interrupt_rate && (interrupts[i].call_rate <= interrupts[i].max_call_rate)) {
+        fault_recovered(interrupts[i].call_rate_fault);
+      }
     }
 
     // Calculate interrupt load
